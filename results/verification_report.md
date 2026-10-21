@@ -109,7 +109,27 @@ second claimed proof (arXiv:2606.02667v2), which establishes the conjecture for
   defects are proved symbolically in `proofs/`, and the experiments only test them on
   finite instances and on parameter grids.
 
-## 4. Known limitations of the computational work
+## 4. Continuous integration
+
+The workflow `.github/workflows/ci.yml` runs on every push and performs three checks:
+
+1. `python experiments/src/audit_machine.py` (experiments E1–E6) and
+   `python -m pytest experiments/tests -q`;
+2. compilation of `paper/main.tex` with a standard TeX Live image, uploading the PDF as
+   a build artifact;
+3. a consistency check that greps the README, the docs and the manuscript for any
+   statement claiming that the sunflower conjecture has been proved or resolved, and
+   fails the build if one is found.
+
+**Last verified green run:** commit `c5201c5`, run id `39637885139`, all three jobs
+successful (the manuscript PDF was produced and uploaded as the artifact
+`manuscript-pdf`).
+
+Passing CI means that the LaTeX compiles and that the finite checks reproduce. It is
+**not** evidence that the central theorems are correct or novel: those are proved
+symbolically in `proofs/` and in the manuscript.
+
+## 5. Known limitations of the computational work
 
 * E1 and E3 are exhaustive only for small parameters; larger cases are sampled.
 * E2 is a grid scan, not a symbolic proof (the symbolic proof is Lemma 6).
