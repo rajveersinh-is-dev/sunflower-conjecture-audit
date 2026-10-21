@@ -44,6 +44,11 @@ detailed of them — J. Fukuyama, *The Sunflower Conjecture Proven*
 arXiv:2606.02667; any claim of external peer review (none — the three reviewers are
 simulated personas of the same model).
 
+**The next target** (see `proofs/main_proof.md`, Prop. 3.7): must a $\Gamma(B)$-family of
+$m$-sets with $B = Ck^{4}$ contain a $k$-sunflower once $|\Fa| > (C'k^{4})^{m}$? Together
+with a constant-loss $\Gamma(Ck^{4})$-extraction lemma, this single statement is
+equivalent to the sunflower conjecture.
+
 ## 3. The four defects in brief
 
 1. **Contradictory parameter conditions.** The proof assumes

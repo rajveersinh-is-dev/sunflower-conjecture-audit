@@ -14,6 +14,7 @@ The authoritative, machine-readable-ish summary of what this project establishes
 | L3–L9 | Auxiliary lemmas of the audit (counting requirement, fallback bound, case-split gap, contradiction, extraction obstruction, Lemma 2.1 constant, factorial bound). | **Proved theorems** | `proofs/lemmas.md` |
 | E1–E6 | Finite computational corroboration. | **Computational evidence** | `results/verification_report.md` |
 | — | The Erdős–Rado sunflower conjecture. | **Open** (not resolved here) | — |
+| — | **Open Question 1 (the next target).** Must a $\Gamma(B)$-family of $m$-sets with $B=Ck^{4}$ contain a $k$-sunflower once $|\Fa|>(C'k^{4})^{m}$? (Together with a constant-loss $\Gamma(Ck^{4})$-extraction lemma, this is equivalent to the conjecture.) | **Open** | `proofs/main_proof.md` Prop 3.7 |
 | — | arXiv:2606.02667v2 (Mishra): the shifted-case argument appears sound, but it does not imply the conjecture (Prop 3.5). | **Partial assessment** | Prop 3.5 |
 | — | Whether the *strategy* of arXiv:2212.13609v3 can be repaired with a different constant balance. | **Open** | `proofs/main_proof.md` Prop 3.6 |
 

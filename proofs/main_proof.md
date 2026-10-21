@@ -239,7 +239,7 @@ is known to us; this is an open question raised by the second claimed proof.
 
 ## Proposition 3.6 (what the audit does and does not establish)
 
-**Proposition 3.4.** The following statements are established by this project.
+**Proposition 3.6.** The following statements are established by this project.
 
 * (E1) The sunflower conjecture is open; the best known general upper bound is
   $\operatorname{Sun}(w,k)\le (C_w\log k)^{k}$ (Rao 2026, J. London Math. Soc. 113(1));
@@ -259,20 +259,37 @@ is known to us; this is an open question raised by the second claimed proof.
 
 ## Proposition 3.7 (open questions left by this project)
 
-**Proposition 3.5.** The following are *not* settled here and are recorded as open:
+**Proposition 3.7.** The following are *not* settled here and are recorded as open:
 
 1. Whether the sunflower conjecture is true — untouched by this project.
-2. Whether the *strategy* of arXiv:2212.13609v3 can be repaired. The corrections
+2. **The precise next target.** By Theorem 3.3 and Corollary 2.1, the conjecture would
+   follow from the following statement, which is exactly the bottleneck the barrier
+   exposes:
+
+   > **(Open Question 1.)** Let $\mathcal F$ be a $\Gamma(B)$-family of $m$-element
+   > sets with $B = C k^{4}$ for an absolute constant $C$. Must $\mathcal F$ contain a
+   > $k$-sunflower once $|\mathcal F| > (C'k^{4})^{m}$ for some absolute $C'$?
+
+   Equivalently (Theorem 3.3), it suffices to prove the *spread-or-sunflower* form of
+   the conjecture. Two sub-questions arise: (i) does the spread case admit a proof at
+   spread parameter $B \asymp k^{4}$ (the classical spread lemma of Lemma 2 needs
+   $B>(k-1)m$, which is far too large), and (ii) does every family of $m$-sets have a
+   $\Gamma(Ck^{4})$-spread subfamily of size $\Omega(|\mathcal F|)$ (a quantitative
+   "fragmentation" lemma; Proposition 3.4 shows that any such extraction must satisfy
+   $B\le (|\mathcal F|/\delta)^{1/m}$, so the required statement is sharp in the
+   constant but not in the exponent)?
+3. Whether the *strategy* of arXiv:2212.13609v3 can be repaired. The corrections
    identified in Theorem 3.2(a),(b) are of the type "replace $3^{\beta}$ by
    $O(2^{\beta}\beta^{2})$"; whether the remainder of the argument survives such a
    correction was not determined, and Lemma 3.1 suggests it cannot survive at the
    conjectured scale.
-3. Whether a *different* constant function of the spread parameter can be extracted
-   from a family of size $\approx (C_w)^m$ with a loss that is sub-exponential in $m$.
-   This is the precise quantitative form of the obstacle identified in Theorem 3.1.
-4. The status of arXiv:2606.02667 (Mishra). We have *not* found a defect in its
+4. Whether a compression that never creates an $s$-sunflower exists (Proposition 3.5);
+   such a compression would make the shifted case of arXiv:2606.02667v2 sufficient for
+   the general conjecture.
+5. The status of arXiv:2606.02667 (Mishra). We have *not* found a defect in its
    shifted-case argument once the single implicit step "if $\mathcal F$ already contains
    an $s$-sunflower we are done, otherwise $\tau(\mathcal F)\le s-1\le k$, which is the
    hypothesis of its Lemma 2" is inserted; but by Proposition 3.5 the shifted case does
    not imply the general conjecture, so that preprint does not resolve it either. A
-   complete line-by-line audit of that preprint was not performed here.
+   complete line-by-line audit of that preprint (its Appendices A and B) was not
+   performed here.
