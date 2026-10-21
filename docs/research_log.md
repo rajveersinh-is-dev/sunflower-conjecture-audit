@@ -92,10 +92,14 @@ First three candidate defects, in the order they were found:
 * **An earlier, incorrect reading of Proposition 2.3** suggested the counting argument
   over-counts "good" sets; re-derivation showed the paper's conclusion does follow.
   *Retracted*; the computational test now confirms $0$ violations there.
-* **Attempted verification of Mishra's v2 claim.** Only the abstract and introduction
-  were read. Its main lemma bounds the sunflower number of a *shifted* family in terms of
-  the number of first-order expansions; a full audit was not completed and no verdict is
-  claimed.
+* **Attempted verification of Mishra's v2 claim.** The full HTML text of arXiv:2606.02667v2
+  was read. The shifted-case argument (shadow lemma + link-at-1 induction) appears sound
+  once the implicit step "if $\Fa$ contains an $s$-sunflower we are done, otherwise
+  $\tau(\Fa)\le s-1\le k$" is inserted — this is the hypothesis of the paper's Lemma 2,
+  which the proof of its Theorem 1 uses without stating it. However, the claim is
+  strictly weaker than the conjecture: a Frankl shift can create a sunflower (explicit
+  counterexample found and verified by exhaustive search, 277 among 968 families), so
+  the shifting reduction does not work. This is recorded as Proposition 3.5.
 
 ## 5. Computational work (Phase 7)
 

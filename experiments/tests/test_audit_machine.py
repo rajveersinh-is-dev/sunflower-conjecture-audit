@@ -86,3 +86,18 @@ def test_machinery_runs_and_reports() -> None:
 def test_lemma21_step23_scan_runs() -> None:
     res = am.lemma21_step23_scan(trials=40)
     assert res["inequalities_checked"] >= 0
+
+
+def test_shift_can_create_a_sunflower() -> None:
+    """Proposition 3.5: a Frankl (i,j)-compression can create an s-sunflower."""
+    fam = [frozenset({0, 1, 2}), frozenset({0, 1, 4}), frozenset({0, 2, 3})]
+    assert am.sunflower_free(fam, 3)
+    shifted = am.shift_ij(fam, 1, 2)
+    assert not am.sunflower_free(shifted, 3)
+    assert len(shifted) == len(fam)
+
+
+def test_shift_creates_sunflower_scan() -> None:
+    res = am.shift_creates_sunflower_scan(n=5, k=3, s=3)
+    assert res["n_counterexamples"] > 0
+    assert res["families_checked"] > 100

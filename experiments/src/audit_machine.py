@@ -594,6 +594,65 @@ def lemma21_step23_scan(seed: int = 3, trials: int = 200) -> Dict:
             "examples": violations[:6]}
 
 
+def shift_ij(fam: Sequence[Set_], i: int, j: int) -> List[Set_]:
+    """The Frankl (i,j)-compression C_ij of a family, as defined in
+    T. K. Mishra, 'Erdos Rado Sunflower Theorem for Shifted Families',
+    arXiv:2606.02667v2, Definition 2."""
+    s = set(fam)
+    out: List[Set_] = []
+    for F in fam:
+        if i not in F and j in F and (F - {j}) | {i} not in s:
+            out.append((F - {j}) | {i})
+        else:
+            out.append(F)
+    return out
+
+
+def sunflower_free(fam: Sequence[Set_], s: int) -> bool:
+    """True iff no s members of fam form an s-sunflower."""
+    for combo in itertools.combinations(fam, s):
+        if is_sunflower(list(combo), s):
+            return False
+    return True
+
+
+def shift_creates_sunflower_scan(n: int = 5, k: int = 3, s: int = 3) -> Dict:
+    """E6 -- does a Frankl shift preserve sunflower-freeness?
+
+    Mishra (arXiv:2606.02667v2) proves the sunflower conjecture for *shifted*
+    families.  If shifting preserved s-sunflower-freeness, the shifted case would
+    imply the general conjecture.  We search exhaustively for counterexamples:
+    families F which are s-sunflower-free but whose (i,j)-compression contains an
+    s-sunflower.
+    """
+    universe = list(range(n))
+    all_sets = [frozenset(c) for c in itertools.combinations(universe, k)]
+    counterexamples: List[Dict] = []
+    checked = 0
+    for mask in range(0, 1 << len(all_sets)):
+        fam = [all_sets[i] for i in range(len(all_sets)) if mask >> i & 1]
+        if len(fam) < s:
+            continue
+        checked += 1
+        if not sunflower_free(fam, s):
+            continue
+        for i in range(0, n):
+            for j in range(i + 1, n):
+                shifted = shift_ij(fam, i, j)
+                if not sunflower_free(shifted, s):
+                    counterexamples.append({
+                        "F": sorted(tuple(sorted(x)) for x in fam),
+                        "shift": (i, j),
+                        "shifted": sorted(tuple(sorted(x)) for x in shifted),
+                    })
+                    break
+            else:
+                continue
+            break
+    return {"families_checked": checked, "counterexamples": counterexamples[:5],
+            "n_counterexamples": len(counterexamples)}
+
+
 def main() -> None:
     print("=" * 78)
     print("E1  classical Erdos-Rado spread lemma (exhaustive on small cases)")
@@ -647,6 +706,16 @@ def main() -> None:
     print(f"    of which Case 2 (f(j) false): {e5['case2_violations']}")
     for e in e5["examples"]:
         print("   e.g.", e)
+
+    print()
+    print("=" * 78)
+    print("E6  does a Frankl shift preserve s-sunflower-freeness?")
+    print("=" * 78)
+    e6 = shift_creates_sunflower_scan()
+    print(f"  families checked : {e6['families_checked']}")
+    print(f"  counterexamples  : {e6['n_counterexamples']}")
+    for c in e6["counterexamples"][:3]:
+        print("   e.g.", c)
 
 
 if __name__ == "__main__":

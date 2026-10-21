@@ -8,12 +8,13 @@ The authoritative, machine-readable-ish summary of what this project establishes
 | **T3.2** | The proof of Theorem 1.1 in arXiv:2212.13609v3 (Fukuyama, *The Sunflower Conjecture Proven*) does not establish that theorem. Four independent defects. | **Proved theorem** | `proofs/main_proof.md` Thm 3.2 |
 | **T3.3** | The sunflower conjecture for $w$ petals is equivalent to its "spread-or-sunflower" form. | **Proved theorem** | `proofs/main_proof.md` Thm 3.3 |
 | **P3.4** | Quantitative form: a $\Gamma(B)$-spread subfamily retaining a fraction $\delta$ forces $B \le (|\Fa|/\delta)^{1/m}$; if $\Fa$ is sunflower-free then $B \le \min\{(w-1)m, (|\Fa|/\delta)^{1/m}\}$. | **Proved theorem** | `proofs/main_proof.md` Prop 3.4 |
+| **P3.5** | A Frankl shift can create an $s$-sunflower (explicit example + 277 exhaustive counterexamples); hence a theorem for *shifted* families does not imply the sunflower conjecture for arbitrary families. | **Proved theorem** | `proofs/main_proof.md` Prop 3.5 |
 | L1 | $\Gamma(B)$-families are automatically large: $|\Fa| > B^{|A|}$ for every $A \in \Fa$. | **Proved theorem** | `proofs/lemmas.md` Lemma 1 |
 | L2 | Erdős–Rado spread lemma (re-proved). | **Proved theorem** (classical) | `proofs/lemmas.md` Lemma 2 |
 | L3–L9 | Auxiliary lemmas of the audit (counting requirement, fallback bound, case-split gap, contradiction, extraction obstruction, Lemma 2.1 constant, factorial bound). | **Proved theorems** | `proofs/lemmas.md` |
-| E1–E5 | Finite computational corroboration. | **Computational evidence** | `results/verification_report.md` |
+| E1–E6 | Finite computational corroboration. | **Computational evidence** | `results/verification_report.md` |
 | — | The Erdős–Rado sunflower conjecture. | **Open** (not resolved here) | — |
-| — | Audit of arXiv:2606.02667 (Mishra, "shifted families"). | **Open** (not attempted) | — |
+| — | arXiv:2606.02667v2 (Mishra): the shifted-case argument appears sound, but it does not imply the conjecture (Prop 3.5). | **Partial assessment** | Prop 3.5 |
 | — | Whether the *strategy* of arXiv:2212.13609v3 can be repaired with a different constant balance. | **Open** | `proofs/main_proof.md` Prop 3.6 |
 
 ## Summary sentence

@@ -24,8 +24,9 @@ fact with a verifiable source), **Conditional** (proved under a named hypothesis
 | T3.2 | arXiv:2212.13609v3 does not prove the sunflower conjecture | Proved | Thm 3.2 | L3–L8 |
 | T3.3 | Spread-or-sunflower reformulation | Proved | Thm 3.3 | L2 |
 | P3.4 | Quantitative extraction obstruction | Proved | Prop 3.4 | L1.1, L2.1 |
-| P3.5 | What the audit does and does not establish | Proved | Prop 3.5 | — |
-| P3.6 | Open questions | — | Prop 3.6 | — |
+| P3.5 | A Frankl shift can create an $s$-sunflower; hence the shifted case does not imply the general conjecture | Proved | Prop 3.5 | — |
+| P3.6 | What the audit does and does not establish | Proved | Prop 3.6 | — |
+| P3.7 | Open questions | — | Prop 3.7 | — |
 | S1 | $\operatorname{Sun}(w,k)\le (C_w\log k)^k$ is the best known general bound | Cited | `docs/literature_review.md` §2 | ALWZ21, Rao20, Rao26, BCW21 |
 | S2 | $\operatorname{Sun}(w,k)\le k!(w-1)^k+1$ | Cited | ER60 | — |
 | S3 | $\operatorname{Sun}(w,k)>(w-1)^k$ | Cited | ER60 | — |
@@ -35,7 +36,8 @@ fact with a verifiable source), **Conditional** (proved under a named hypothesis
 | C2 | Coverage analysis of the case split (480 triples) | Computational | E2 | L3–L5 |
 | C3 | Extraction obstruction verified exhaustively (2309 families) | Computational | E3 | L7 |
 | C4 | Machinery claims tested on random $\Gamma(B)$-families | Computational | E4, E5 | L8 |
-| — | Audit of arXiv:2606.02667 (Mishra) | **Open** | — | — |
+| C5 | Frankl shifts create sunflowers: 277 counterexamples among 968 families of 3-subsets of $[5]$ | Computational | E6 | P3.5 |
+| — | Audit of arXiv:2606.02667 (Mishra, "shifted families") | **Partial**: the shifted-case argument appears sound (one implicit step inserted); the claim does not imply the general conjecture | Prop 3.5, Cor 3.5.1 | — |
 | — | Sunflower conjecture itself | **Open** | — | — |
 
 ## Status changes during the project

@@ -281,6 +281,43 @@ The Erd\'os--Rado sunflower conjecture is not resolved by \Fuk{}; its Theorem 1.
 remains an unproved claim.
 \end{corollary}
 
+\subsection{The second claimed proof, and why the shifted case is not enough}
+
+A second 2026 preprint, T.~Mishra, \emph{Erd\"os Rado Sunflower Theorem for Shifted
+Families} (arXiv:2606.02667), claims the conjecture for \emph{shifted} families (v1,
+1 June 2026, claimed the full conjecture; v2, 8 June 2026, the shifted case only). We
+did not audit that preprint line by line. Its shifted-case argument appears sound to us
+once the single implicit step ``if $\Fa$ already contains an $s$-sunflower we are done;
+otherwise $\tau(\Fa)\le s-1\le k$, which is the hypothesis of its Lemma 2'' is
+inserted. However, the shifted case does not imply the conjecture, for the following
+reason, which we prove.
+
+\begin{proposition}[shifting can create sunflowers]\label{prop:shift}
+A Frankl $(i,j)$-compression can create an $s$-sunflower. For instance, with
+$\Fa=\{\{1,2,3\},\{1,2,5\},\{1,3,4\}\}$ the family $\Fa$ is $3$-sunflower-free, while
+its $(2,3)$-compression is $\{\{1,2,3\},\{1,2,5\},\{1,2,4\}\}$, a $3$-sunflower with
+core $\{1,2\}$.
+\end{proposition}
+
+\begin{proof}
+The pairwise intersections in $\Fa$ are $\{1,2\}$, $\{1,3\}$ and $\{1\}$, so $\Fa$ has no
+$3$-sunflower. Under $C_{2,3}$ the first two sets are unchanged (they contain $2$) and
+the third is replaced by $\{1,2,4\}$, because $2\notin\{1,3,4\}$, $3\in\{1,3,4\}$ and
+$\{1,2,4\}\notin\Fa$. All pairwise intersections of the compressed family equal
+$\{1,2\}$.
+\end{proof}
+
+\begin{corollary}\label{cor:shift}
+A theorem for shifted families does not give the conjecture for arbitrary families,
+because the reduction ``shift $\Fa$ and apply the shifted case'' fails.
+\end{corollary}
+
+Mishra's own Lemma 4 bounds the damage of a single shift at a factor $2$; a full
+compression performs $\binom n2$ shifts, so that estimate is useless. This is our
+explanation for the change of claim between v1 and v2 of that preprint. An exhaustive
+search finds $277$ such counterexamples among the $968$ families of $3$-subsets of
+$[5]$ (experiment E6).
+
 \subsection{Reformulation: where the difficulty sits}
 
 \begin{theorem}[spread-or-sunflower reformulation]\label{thm:reform}

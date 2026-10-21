@@ -192,7 +192,52 @@ these two requirements differ by an exponential factor in $m$.
 
 ---
 
-## Proposition 3.5 (what the audit does and does not establish)
+## Proposition 3.5 (a theorem for shifted families does not imply the conjecture)
+
+**Proposition 3.5.** Let $\mathcal F\subseteq 2^{[n]}$ be a family and let $1\le i<j\le n$.
+The Frankl $(i,j)$-compression $C_{ij}$ (as defined in Mishra, arXiv:2606.02667v2,
+Definition 2) can create $s$-sunflowers: there are families $\mathcal F$ that are
+$s$-sunflower-free while $C_{ij}(\mathcal F)$ contains an $s$-sunflower.
+
+Explicitly, with $n\ge 5$,
+$$\mathcal F=\bigl\{\{1,2,3\},\ \{1,2,5\},\ \{1,3,4\}\bigr\}$$
+is $3$-sunflower-free, whereas
+$$C_{2,3}(\mathcal F)=\bigl\{\{1,2,3\},\ \{1,2,5\},\ \{1,2,4\}\bigr\}$$
+is a $3$-sunflower with core $\{1,2\}$.
+
+**Proof.** The pairwise intersections in $\mathcal F$ are
+$\{1,2,3\}\cap\{1,2,5\}=\{1,2\}$, $\{1,2,3\}\cap\{1,3,4\}=\{1,3\}$ and
+$\{1,2,5\}\cap\{1,3,4\}=\{1\}$; these are not all equal, so $\mathcal F$ contains no
+$3$-sunflower.
+
+For the compression: $\{1,2,3\}$ and $\{1,2,5\}$ contain $i=2$ and are therefore left
+unchanged; $\{1,3,4\}$ does not contain $2$, contains $3$, and
+$(\{1,3,4\}\setminus\{3\})\cup\{2\}=\{1,2,4\}\notin\mathcal F$, so it is replaced by
+$\{1,2,4\}$. In $C_{2,3}(\mathcal F)$ all three pairwise intersections equal $\{1,2\}$,
+so the compressed family is a $3$-sunflower with core $\{1,2\}$. $\blacksquare$
+
+**Corollary 3.5.1.** A theorem asserting the sunflower conjecture for *shifted*
+families does not, by itself, give the conjecture for arbitrary families: the reduction
+"shift $\mathcal F$ and apply the shifted case" fails, because the shift may create the
+very sunflower one is looking for. Mishra's own Lemma 4 (arXiv:2606.02667v2, App. B)
+bounds the damage at a factor $2$ per individual shift; since a full compression
+performs $\binom n2$ shifts, that estimate is useless for the conjecture. This explains
+why the same author's v1 (1 June 2026), which claimed the full conjecture, was replaced
+by v2 (8 June 2026), which claims only the shifted case.
+
+**Remark 3.5.2 (exhaustive evidence).** An exhaustive search over all families of
+$3$-subsets of $[5]$ ($968$ families) finds $277$ families that are $3$-sunflower-free
+but whose $(i,j)$-compression contains a $3$-sunflower (experiment E6 in
+`experiments/src/audit_machine.py`).
+
+**Remark 3.5.3 (what would close the gap).** To deduce the general conjecture from a
+shifted-case theorem, one would need a compression operator that never creates an
+$s$-sunflower, or one that creates at most a constant number of them. No such operator
+is known to us; this is an open question raised by the second claimed proof.
+
+---
+
+## Proposition 3.6 (what the audit does and does not establish)
 
 **Proposition 3.4.** The following statements are established by this project.
 
@@ -212,7 +257,7 @@ these two requirements differ by an exponential factor in $m$.
 
 ---
 
-## Proposition 3.6 (open questions left by this project)
+## Proposition 3.7 (open questions left by this project)
 
 **Proposition 3.5.** The following are *not* settled here and are recorded as open:
 
@@ -225,6 +270,9 @@ these two requirements differ by an exponential factor in $m$.
 3. Whether a *different* constant function of the spread parameter can be extracted
    from a family of size $\approx (C_w)^m$ with a loss that is sub-exponential in $m$.
    This is the precise quantitative form of the obstacle identified in Theorem 3.1.
-4. The status of arXiv:2606.02667 (Mishra), which claims the sunflower conjecture for
-   shifted families. No line-by-line audit of that preprint is attempted here; see
-   `docs/research_log.md` for what was and was not checked.
+4. The status of arXiv:2606.02667 (Mishra). We have *not* found a defect in its
+   shifted-case argument once the single implicit step "if $\mathcal F$ already contains
+   an $s$-sunflower we are done, otherwise $\tau(\mathcal F)\le s-1\le k$, which is the
+   hypothesis of its Lemma 2" is inserted; but by Proposition 3.5 the shifted case does
+   not imply the general conjecture, so that preprint does not resolve it either. A
+   complete line-by-line audit of that preprint was not performed here.

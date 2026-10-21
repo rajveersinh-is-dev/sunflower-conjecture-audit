@@ -84,6 +84,19 @@ Remark C fails (in our random families $\psi(\varnothing)$ fails, so $\Ms=\varno
 The Case-2 defect (Lemma 8) is a separate, purely algebraic finding: from the paper's
 own estimates one obtains $2\beta(\beta+1)\gam+2\beta\gam^{2}$ instead of $\gam$.
 
+### E6 — do Frankl shifts preserve $s$-sunflower-freeness?
+
+Exhaustive over all families of $3$-subsets of $[5]$ ($968$ families): for each family
+that is $3$-sunflower-free, all $\binom 52=10$ individual $(i,j)$-compressions were
+computed and tested. **277 counterexamples** were found, i.e. families that are
+$3$-sunflower-free but whose compression contains a $3$-sunflower. A minimal example
+(found by the search): $F=\{\{1,2,3\},\{1,2,5\},\{1,3,4\}\}$, whose $(2,3)$-compression is
+$\{\{1,2,3\},\{1,2,5\},\{1,2,4\}\}$, a $3$-sunflower with core $\{1,2\}$.
+
+This is the computational counterpart of Proposition 3.5, and it is the reason why the
+second claimed proof (arXiv:2606.02667v2), which establishes the conjecture for
+*shifted* families, does not settle the conjecture for arbitrary families.
+
 ## 3. What these results do and do not establish
 
 * They **do** corroborate: the spread lemma (Lemma 2) on small instances; the

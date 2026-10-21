@@ -36,12 +36,13 @@ detailed of them — J. Fukuyama, *The Sunflower Conjecture Proven*
 | **T3.2** | The proof of Theorem 1.1 of arXiv:2212.13609v3 is **invalid**: four independent defects, the two most decisive being contradictions among the paper's own displayed inequalities. | proved theorem |
 | **T3.3** | The sunflower conjecture is equivalent to its *spread-or-sunflower* form, which isolates the obstruction. | proved theorem |
 | **P3.4** | Quantitative form of the obstruction: a $\Gamma(B)$-spread subfamily retaining a fraction $\delta$ forces $B\le(|\Fa|/\delta)^{1/m}$. | proved theorem |
+| **P3.5** | A Frankl shift can **create** an $s$-sunflower (explicit example; 277 exhaustive counterexamples). Hence the second 2026 claimed proof — for *shifted* families (arXiv:2606.02667v2), whose argument appears sound — still does **not** give the conjecture. | proved theorem |
 | L1, L2 | The $\Gamma(B)$-condition forces $|\Fa|>B^{|A|}$; the classical Erdős–Rado spread lemma (re-proved). | proved theorems |
-| E1–E5 | Machine-checked finite corroboration of every numerical claim in the audit. | computational evidence |
+| E1–E6 | Machine-checked finite corroboration of every numerical claim in the audit. | computational evidence |
 
-**Not established:** the sunflower conjecture itself (open); the audit of the second
-claimed proof, arXiv:2606.02667 (not attempted); any claim of external peer review
-(none — the three reviewers are simulated personas of the same model).
+**Not established:** the sunflower conjecture itself (open); a full line-by-line audit of
+arXiv:2606.02667; any claim of external peer review (none — the three reviewers are
+simulated personas of the same model).
 
 ## 3. The four defects in brief
 
@@ -58,6 +59,13 @@ claimed proof, arXiv:2606.02667 (not attempted); any claim of external peer revi
 4. **A constant in Lemma 2.1 is unjustified.** The paper's own estimates give
    $2\beta(\beta+1)\gamma+2\beta\gamma^{2}$ where the proof asserts $\gamma$; and the
    Case-3 definition of $\sigma^{j}_{-}$ refers to objects that are never defined.
+
+And, for the second claimed proof (arXiv:2606.02667v2, "shifted families"):
+
+5. **The shifted case does not imply the conjecture.** A Frankl shift can *create* a
+   sunflower: $\bigl\{\{1,2,3\},\{1,2,5\},\{1,3,4\}\bigr\}$ is 3-sunflower-free, but its
+   $(2,3)$-compression is the 3-sunflower $\bigl\{\{1,2,3\},\{1,2,4\},\{1,2,5\}\bigr\}$.
+   Hence "shift the family and apply the shifted case" is not a valid reduction.
 
 ## 4. Repository layout
 

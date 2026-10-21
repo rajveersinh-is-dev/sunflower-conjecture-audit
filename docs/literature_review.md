@@ -89,13 +89,33 @@ inequalities.
 v1 is titled *Erdős Rado Sunflower (Conjecture) Theorem* and claims the full conjecture
 ("In this paper, we prove the conjecture."). v2 is retitled *Erdős Rado Sunflower Theorem
 for Shifted Families* and claims only the shifted case ("We prove the conjecture for
-shifted families"), with Theorem 1 giving a bound for the sunflower number of a shifted
-family in terms of the number of "first-order expansions". We read the abstract and
-introduction of both versions.
+shifted families"), with Theorem 1 giving the recurrence
+$f'(k,s)\le s^{2k}$ for $k\le s-1$ and $f'(k,s)\le 2f'(k-1,s)$ otherwise, and Corollary 1
+giving $f'(k,s)\le s^{2s-2}2^{k}$, which indeed implies the conjecture for shifted
+families with the constant $C(s)=2s^{s-1}$.
 
-**Our verdict:** *not audited*. The claim is narrower than the full conjecture in v2; no
-line-by-line verification was performed in this project, and no verdict is claimed.
-This is recorded as open work in `docs/proof_ledger.md` and `results/theorem_status.md`.
+We read the **full HTML text** of v2. Structure: a shadow lemma (Lemma 1:
+$|\Fa|\le(\tau(\Fa)/k)|\partial\Fa|$), the Frankl shift (Definition 2), a compression
+lemma (Lemma 5: in a shifted family with $\tau(\Fa)\le k$, the link $\mathcal A_i$ at
+element $i$ has size at least $|\Fa|/2$), a small-$k$ theorem ($f(k,s)\le s^{2k}$ for
+$k\le s$), and the shifted-case theorem.
+
+**Our assessment.** We find no defect in the shifted-case argument after inserting one
+implicit sentence: *"if $\Fa$ contains an $s$-sunflower we are done; otherwise
+$\tau(\Fa)\le s-1\le k$, which is the hypothesis of Lemma 5"*. With that sentence the
+induction on $k$ (link at element $1$, which is again shifted) is sound, as is the
+shadow bound.
+
+**But the claim is strictly weaker than the conjecture**, for a reason we prove
+(Proposition 3.5 of `proofs/main_proof.md`): a Frankl shift can *create* sunflowers, so
+"shift the family and apply the shifted case" is not a valid reduction. The author's own
+Lemma 4 (Appendix B) bounds the damage at a factor $2$ per individual shift, which is
+useless after $\binom n2$ shifts. We exhibit a minimal counterexample
+($\{\{1,2,3\},\{1,2,5\},\{1,3,4\}\}$) and, exhaustively, $277$ counterexamples among
+the $968$ families of $3$-subsets of $[5]$.
+
+**Our verdict:** arXiv:2606.02667v2 does not resolve the sunflower conjecture either,
+though — unlike the Fukuyama preprint — its stated (shifted) claim appears to be correct.
 
 ## 6. Search protocol
 
