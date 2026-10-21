@@ -122,9 +122,11 @@ The workflow `.github/workflows/ci.yml` runs on every push and performs three ch
    is found. (The wording of this description is chosen so that the check does not
    match itself.)
 
-**Last verified green run:** commit `c5201c5`, run id `39637885139`, all three jobs
+**Last verified green run:** commit `1a317cd`, run id `39639189628`, all three jobs
 successful (the manuscript PDF was produced and uploaded as the artifact
-`manuscript-pdf`).
+`manuscript-pdf`); the immediately preceding commit `fcc00e6` failed only the
+consistency check, because the description of that check quoted the very phrase it
+searches for — fixed in `1a317cd`.
 
 Passing CI means that the LaTeX compiles and that the finite checks reproduce. It is
 **not** evidence that the central theorems are correct or novel: those are proved
