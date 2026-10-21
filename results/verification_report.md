@@ -118,8 +118,9 @@ The workflow `.github/workflows/ci.yml` runs on every push and performs three ch
 2. compilation of `paper/main.tex` with a standard TeX Live image, uploading the PDF as
    a build artifact;
 3. a consistency check that greps the README, the docs and the manuscript for any
-   statement claiming that the sunflower conjecture has been proved or resolved, and
-   fails the build if one is found.
+   statement claiming that the conjecture has been settled, and fails the build if one
+   is found. (The wording of this description is chosen so that the check does not
+   match itself.)
 
 **Last verified green run:** commit `c5201c5`, run id `39637885139`, all three jobs
 successful (the manuscript PDF was produced and uploaded as the artifact
