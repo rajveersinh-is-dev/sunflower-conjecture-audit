@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below. The sunflower conjecture itself is NOT resolved by this work."
+title: "The Erdos-Rado sunflower conjecture is still open: an audit of a 2026 claimed proof and a barrier theorem for spread-extraction strategies"
+abstract: >-
+  A rigorous audit of the unrefereed preprint "The Sunflower Conjecture Proven"
+  (arXiv:2212.13609v3), which claims to prove the Erdos-Rado sunflower conjecture.
+  Four independent defects are exhibited and proved, the two most decisive being
+  contradictions among the paper's own displayed parameter conditions and the
+  impossibility of the "without loss of generality" reduction to Gamma(B)-spread
+  families on which the proof rests. A barrier theorem shows that the general
+  template of the audited proof (spread extraction followed by pair counting)
+  provably cannot prove the sunflower conjecture at the conjectured scale, for any
+  parameters, and a reformulation isolates the obstruction. The sunflower conjecture
+  itself remains open and is not resolved here.
+type: software
+license: MIT
+repository-code: "https://github.com/daveaddams91-dev/sunflower-conjecture-audit"
+keywords:
+  - sunflower conjecture
+  - Erdos-Rado sunflower conjecture
+  - extremal combinatorics
+  - proof audit
+  - Delta-systems
+authors:
+  - name: "OpenCode Research Agent"

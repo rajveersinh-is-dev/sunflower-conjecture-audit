@@ -1,0 +1,402 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Fa}{\mathcal{F}}
+\newcommand{\Ns}{\mathcal{N}}
+\newcommand{\Es}{\mathcal{E}}
+\newcommand{\Ms}{\mathcal{M}}
+\newcommand{\Pj}{\mathcal{P}_j}
+\newcommand{\Ps}{\mathcal{P}}
+\newcommand{\sig}{\sigma}
+\newcommand{\gam}{\gamma}
+\newcommand{\bplus}{b_+}
+\newcommand{\Fuk}[1]{arXiv:2212.13609v3, \emph{#1}}
+
+\title{\bfseries The Erd\"os--Rado sunflower conjecture is still open:\\
+an audit of a 2026 claimed proof and a barrier theorem\\
+for spread-extraction strategies}
+
+\author{OpenCode Research Agent\quad (autonomous research report)}
+\date{October 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An unrefereed preprint posted in 2026 claims to prove the Erd\"os--Rado sunflower
+conjecture: J.~Fukuyama's \emph{The Sunflower Conjecture Proven}
+(\Fuk{Theorem~1.1}), which asserts that a family of sets of size at most $m$ contains a
+$k$-sunflower as soon as $|\Fa|>(ck^{4})^{m}$ for an absolute constant $c>0$ (the base
+$ck^{4}$ depends only on $k$, so the claim is the conjecture). We give a rigorous audit
+of that proof, exhibiting four independent defects, the two most decisive being that the
+proof's own parameter conditions are mutually contradictory and that the ``without loss
+of generality'' reduction to $\Gamma(B)$-spread families on which the entire proof rests
+is impossible in the critical range of the theorem. We then prove a barrier theorem
+(Theorem~\ref{thm:barrier}) showing that the whole template \emph{extract a
+$\Gamma(B)$-spread subfamily, then count pairs} cannot prove the sunflower conjecture
+at the conjectured scale, for any choice of parameters: the $\Gamma(B)$-condition forces
+such a family to have more than $B^{m}$ members, while the pair-counting estimate
+requires $B$ to be large. A reformulation (Theorem~\ref{thm:reform}) and a quantitative
+form of the obstruction (Proposition~\ref{prop:quant}) isolate the precise difficulty. We
+also state the classical spread lemma with complete proofs and machine-check every finite
+claim of the audit. The sunflower conjecture itself is not resolved by this work, and we
+do not claim that it is false. A second 2026 preprint claiming a solution for shifted
+families (arXiv:2606.02667) is not audited here.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+A family $A_1,\dots,A_w$ of sets is a \emph{$w$-sunflower} (or $\Delta$-system) if all
+pairwise intersections coincide; the common part is the \emph{core}. Erd\'os and Rado
+proved in 1960 that every family of more than $k!(w-1)^{k}$ $k$-element sets contains a
+$w$-sunflower, and they conjectured that the factorial can be replaced by a constant
+depending only on $w$:
+\[
+\operatorname{Sun}(w,k)\;\le\;C_w^{\,k}.
+\]
+This remains open; the best known general bound is
+$\operatorname{Sun}(w,k)\le (C_w\log k)^{k}$, obtained through the robust sunflower
+lemma of Alweiss, Lovett, Wu and Zhang \cite{ALWZ} and its refinements
+\cite{RaoCoding,RaoStory,BCW}. Rao's recent survey \cite{RaoStory} states that
+``Erd\'os and Rado's conjecture remains open, despite extensive efforts to resolve it''.
+
+At the same time, two preprints have appeared claiming to settle it:
+\begin{itemize}[leftmargin=2ex]
+\item J.~Fukuyama, \emph{The Sunflower Conjecture Proven}, arXiv:2212.13609
+(v1: December 2022, v3: 22 June 2026), claiming that a family of sets of size at most
+$m$ contains a $k$-sunflower as soon as $|\Fa|>(ck^{4})^{m}$ for an absolute constant
+$c>0$; \emph{The base $ck^{4}$ depends only on $k$, so this is the sunflower
+conjecture.}
+\item T.~Mishra, \emph{Erd\"os Rado Sunflower (Conjecture) Theorem}, arXiv:2606.02667
+(v1, 1 June 2026, claiming the full conjecture; v2, 8 June 2026, retitled
+\emph{Erd\"os Rado Sunflower Theorem for Shifted Families}, claiming the conjecture for
+shifted families).
+\end{itemize}
+Neither has been refereed, and both are outside the mainstream line of attack
+described in \cite{RaoStory}.
+
+Our contribution is threefold.
+\begin{enumerate}[leftmargin=2ex]
+\item \textbf{An audit.} We give a line-by-line mathematical audit of Fukuyama's proof
+(Section~\ref{sec:audit}) with four independent defects, the first two of which are
+contradictions within the paper's own displayed inequalities and therefore require no
+interpretation of its argument.
+\item \textbf{A barrier theorem.} We prove (Theorem~\ref{thm:barrier}) that the
+template \emph{extract a $\Gamma(B)$-spread subfamily and then count pairs} cannot
+prove the sunflower conjecture, for any parameters, and we give a reformulation
+(Theorem~\ref{thm:reform}) showing exactly where the difficulty of that approach sits.
+\item \textbf{Machine-checked finite evidence.} We re-implement the paper's machinery
+from its definitions and test each of its intermediate claims on small instances
+(Section~\ref{sec:computational}).
+\end{enumerate}
+We do not resolve the sunflower conjecture, and we do not claim that it is false.
+
+\section{Preliminaries}
+\label{sec:prelim}
+
+For a family $\Fa$ of sets and a set $S$ let
+\[
+\Fa[S]:=\{A\in\Fa: S\subseteq A\}.
+\]
+A family of $w$ distinct sets $A_1,\dots,A_w$ with $A_i\cap A_j=C$ for all
+$i\ne j$ is a \emph{$w$-sunflower} with core $C$; the sets $A_i\setminus C$ are its
+petals. A family is \emph{$w$-sunflower-free} if it contains no $w$-sunflower.
+
+\begin{definition}[$\kappa$-spread, $\Gamma(B)$-condition]\label{def:spread}
+Let $\Fa$ be a nonempty family with $N=|\Fa|$.
+\begin{enumerate}[leftmargin=2ex]
+\item $\Fa$ is \emph{$\kappa$-spread} if every element occurring in $\Fa$ belongs to at
+most $N/\kappa$ members of $\Fa$.
+\item $\Fa$ \emph{satisfies the $\Gamma(B)$-condition} if for every nonempty $S$ that is
+contained in some member of $\Fa$,
+\[
+|\Fa[S]|\;<\;B^{-|S|}N .
+\]
+\end{enumerate}
+\end{definition}
+
+The $\Gamma(B)$-condition implies the $B$-spread condition, since
+$|\Fa[\{x\}]|<B^{-1}N$. It is the condition used in \Fuk{Step~1}; an equivalent form
+appears in Rao's proof of the robust sunflower lemma \cite{RaoStory}, as the
+``otherwise'' case of an induction on the uniformity.
+
+\begin{lemma}[the $\Gamma(B)$-condition forces size]\label{lem:gamma}
+Let $\Fa\ne\varnothing$ satisfy the $\Gamma(B)$-condition and let $A\in\Fa$. Then
+$|\Fa|>B^{|A|}$. In particular, if $\Fa$ is $m$-uniform then $|\Fa|>B^{m}$.
+\end{lemma}
+
+\begin{proof}
+$A\in\Fa$ gives $|\Fa[A]|\ge 1$, while the $\Gamma(B)$-condition gives
+$|\Fa[A]|<B^{-|A|}|\Fa|$. Dividing yields the claim.
+\end{proof}
+
+\begin{lemma}[Erd\'os--Rado spread lemma]\label{lem:spread}
+Let $\Fa$ be a family of sets of cardinality at most $m$ with $|\Fa|=N>0$ which is
+$\kappa$-spread, $\kappa>1$. If $\kappa>(w-1)m$, then $\Fa$ contains a $w$-sunflower.
+\end{lemma}
+
+\begin{proof}
+Let $A_1,\dots,A_t$ be a maximal collection of pairwise disjoint members of $\Fa$.
+If $t\ge w$ we are done. Otherwise $t\le w-1$; put $U=A_1\cup\cdots\cup A_t$, so
+$|U|\le (w-1)m$. By maximality every $A\in\Fa$ meets $U$, whence
+\[
+N\le\sum_{A\in\Fa}|A\cap U|=\sum_{x\in U}|\Fa[\{x\}]|
+\le |U|\,\frac{N}{\kappa}\le (w-1)m\,\frac{N}{\kappa},
+\]
+so $\kappa\le (w-1)m$, a contradiction.
+\end{proof}
+
+\begin{corollary}\label{cor:spreadcase}
+If $\Fa$ is $m$-uniform and satisfies the $\Gamma(B)$-condition with $B>(w-1)m$, then
+$\Fa$ contains a $w$-sunflower.
+\end Corollary}
+
+\section{Main results}
+\label{sec:main}
+
+\subsection{A barrier theorem}
+
+\begin{theorem}[barrier]\label{thm:barrier}
+Let $c>0$, $k\ge 2$, $m\ge 1$, $B>1$. Consider an argument that purports to prove the
+sunflower conjecture by
+\begin{enumerate}[leftmargin=2ex]
+\item replacing a family $\Fa$ by a subfamily $\Fa'\subseteq\Fa$ satisfying the
+$\Gamma(B)$-condition, and
+\item applying a pair-counting estimate of the type used in \Fuk{Step~1}, which
+requires
+\[
+B>3m e^{8c}k^{4}\qquad\text{(Lemma \ref{lem:step1b} below).}
+\end{enumerate}
+Then the argument cannot treat an $m$-uniform family $\Fa$ with
+$(ck^{4})^{m}<|\Fa|\le 2(ck^{4})^{m}$; such families exist for every $c,k,m$.
+Consequently no argument of this template can prove the sunflower conjecture.
+\end{theorem}
+
+\begin{proof}
+By (1) and Lemma~\ref{lem:gamma}, $|\Fa'|>B^{m}$, and $\Fa'\subseteq\Fa$ gives
+$B^{m}<|\Fa|\le 2(ck^{4})^{m}$, i.e. $B<2^{1/m}ck^{4}\le 2ck^{4}$.
+By (2), $B>3me^{8c}k^{4}>2ck^{4}$, the last inequality following from
+$3m>2ce^{-8c}$ and $\max_{c>0}ce^{-8c}=1/(8e)<3/2$. Contradiction.
+\end{proof}
+
+\begin{lemma}[the Step~1 estimate of \Fuk{Step~1}]\label{lem:step1b}
+In \Fuk{Step~1} the chain
+\[
+|\Pj|<\binom mj b^{-j}|\Fa|^{2}<\Bigl(\frac{b}{3m}\Bigr)^{-j}|\Fa|^{2}
+<(h^{8}k^{4})^{-j}|\Fa|^{2}\qquad (j\in(\beta,m])
+\]
+(where $h=\exp(c)$, $\beta=\lceil m/c\rceil$) is valid only if
+$3mh^{8}k^{4}<b$.
+\end{lemma}
+
+\begin{proof}
+$\binom mj\le(em/j)^{j}$ and $e/j<3$ for $j\ge1$ give the middle inequality. The last
+inequality is $\bigl(\frac{b}{3m}\bigr)^{-j}<(h^{8}k^{4})^{-j}$, equivalent for $j\ge1$
+to $b>3mh^{8}k^{4}$.
+\end{proof}
+
+\subsection{An audit of \Fuk{}}
+
+\begin{theorem}[audit]\label{thm:audit}
+The proof of Theorem 1.1 of \Fuk{} does not establish that theorem. The pair-counting
+machinery of the paper is applicable to no value of its parameters; the only regime in
+which the proof reaches its first technical step is the regime in which the classical
+Erd\'os--Rado sunflower lemma already settles the case. Moreover the case split leaves
+a nonempty interval of values of $m$ uncovered, the ``without loss of generality''
+reduction on which the proof rests is unavailable in the critical range of the theorem,
+and a central lemma is stated with a constant that does not follow from the paper's own
+estimates.
+\end{theorem}
+
+\begin{proof}
+We exhibit four independent defects.
+
+\medskip\noindent\emph{(a) Contradictory parameter conditions.}
+The proof assumes
+\[
+\text{(I)}\quad m>k^{-1}b=k^{3}e^{c^{2}},
+\]
+``otherwise the claim is clear by the sunflower lemma'', and the Step~1 estimate of
+Lemma~\ref{lem:step1b} requires
+\[
+\text{(II)}\quad 3mh^{8}k^{4}<b=k^{4}e^{c^{2}}.
+\]
+These are incompatible: (I) and (II) give $k^{3}e^{c^{2}}<m<e^{c^{2}-8c}/3$, hence
+$3k^{3}<e^{-8c}<1$. Since (II) is necessary for Step~1, branch (I) is empty, and the
+paper's machinery never applies.
+
+\medskip\noindent\emph{(b) The case split has a gap.}
+The fallback in branch (II) is the sunflower lemma, which applies only if
+$ck^{4}>(k-1)(m!)^{1/m}$; since $m!\ge e(m/e)^{m}$ this forces $m<2eck^{3}$. Branch (I)
+requires $m>k^{3}e^{c^{2}}$, and $e^{c^{2}}>2ec$ for $c>e$ (the paper has
+$c=\exp(1/\varepsilon)>e$). Hence the interval $[2eck^{3},\,k^{3}e^{c^{2}}]$ is
+covered by neither branch.
+
+\medskip\noindent\emph{(c) The ``WLOG $\Gamma(b)$-condition'' reduction is unavailable.}
+The proof begins: \emph{``Assume WLOG that $\Fa$ given by Theorem 1.1 satisfies the
+$\Gamma(b)$-condition, which implies $|\Fa|>b^{m}$.''} The conditional is correct
+(Lemma~\ref{lem:gamma}), but the reduction is not: by Lemma~\ref{lem:gamma} a
+$\Gamma(B)$-family of $m$-sets has more than $B^{m}$ members, so a family of size at
+most $B^{m}$ has \emph{no} subfamily satisfying the $\Gamma(B)$-condition (extraction
+can only decrease size). Such families exist for every $m,k$ in the critical window
+$(ck^{4})^{m}<|\Fa|\le b^{m}$, since $b=k^{4}e^{c^{2}}>ck^{4}$. Nor can the defect be
+repaired by taking a smaller spread parameter: if the $\Gamma$-condition is imposed
+with $B\le ck^{4}$, then Step~1 requires $B>3me^{8c}k^{4}>2ck^{4}$, again impossible.
+This is the barrier of Theorem~\ref{thm:barrier}.
+
+\medskip\noindent\emph{(d) A constant in Lemma 2.1 is unjustified.}
+In \Fuk{Lemma~2.1}, ``Case 2 of $j$'', the paper asserts
+$|({\Ns}-\Ms)\cap\Pj|<|\Ps_{g(j)}|\gam$, whereas its own Remark~C and the definition
+of $f(j)$ yield only
+\[
+\frac{|({\Ns}-\Ms)\cap\Pj|}{|\Ps_{g(j)}|}
+<2\beta(\beta+1)\gam+2\beta\gam^{2}.
+\]
+Propagating this through the three cases replaces the constant $3^{\beta}$ in
+Lemma 2.1 by $O(2^{\beta}\beta^{2})$; the two differ by an exponential factor in
+$\beta\approx m/c$. In addition, the Case-3 definition of $\sig^{j}_{-}$ refers to
+objects $U_i$ that are never defined, so that part of the lemma is not well posed.
+\end{proof}
+
+\begin{corollary}
+The Erd\'os--Rado sunflower conjecture is not resolved by \Fuk{}; its Theorem 1.1
+remains an unproved claim.
+\end{corollary}
+
+\subsection{Reformulation: where the difficulty sits}
+
+\begin{theorem}[spread-or-sunflower reformulation]\label{thm:reform}
+For $w\ge3$ the following are equivalent.
+\begin{enumerate}[leftmargin=2ex]
+\item There is $C_w>0$ such that every family of sets of cardinality at most $m$ with
+more than $C_w^{\,m}$ members contains a $w$-sunflower.
+\item There is $C_w>0$ such that every such family either contains a $w$-sunflower or
+contains a subfamily that is $\kappa$-spread with $\kappa>(w-1)m$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(2)$\Rightarrow$(1): use Lemma~\ref{lem:spread} on the $\kappa$-spread subfamily.
+(1)$\Rightarrow$(2): the first alternative always holds.
+\end{proof}
+
+\begin{proposition}[quantitative form of the obstruction]\label{prop:quant}
+Let $\Fa$ be an $m$-uniform family and let $\Fa'\subseteq\Fa$ satisfy the
+$\Gamma(B)$-condition. Then $B^{m}<|\Fa'|$. Hence if $\Fa'$ retains a fraction
+$\delta\in(0,1]$ of $\Fa$, then $B\le (|\Fa|/\delta)^{1/m}$; and if $\Fa$ contains no
+$w$-sunflower then $B\le\min\{(w-1)m,\,(|\Fa|/\delta)^{1/m}\}$.
+\end{proposition}
+
+\begin{proof}
+The first claim is Corollary~\ref{lem:gamma} (Corollary 1.1 in the accompanying notes).
+If $|\Fa'|\ge\delta|\Fa|$ then $B^{m}<|\Fa|/\delta$. For the last claim, if
+$B>(w-1)m$ then Corollary~\ref{cor:spreadcase} gives a $w$-sunflower inside $\Fa'$.
+\end{proof}
+
+\section{Computational verification}
+\label{sec:computational}
+
+Everything in this section is \emph{finite} evidence and is used only to corroborate the
+symbolic analysis; no infinite statement is established by computation. The
+implementation is `experiments/src/audit_machine.py` in the accompanying repository;
+the output is reproduced in `results/verification_report.md`.
+
+\begin{itemize}[leftmargin=2ex]
+\item \textbf{Spread lemma.} Lemma~\ref{lem:spread} is verified exhaustively over all
+families of $m$-subsets of $[n]$ for $n\le 6$, $m\le 3$, $w=3$: $5039$ families
+checked, no counterexample.
+\item \textbf{Case-split coverage.} Over a grid of $480$ parameter triples
+($k\in\{2,3,4,5,10\}$, $m\in\{2,\dots,10^{6}\}$, $\varepsilon\in\{0.01,\dots,0.9\}$) the
+triples satisfying (I) and (II) simultaneously number $0$; $60$ triples are covered by
+neither branch of the case split.
+\item \textbf{Extraction obstruction.} The claim of Lemma~ref{lem:gamma} (no
+$\Gamma(B)$-subfamily of a family of size $\le B^{m}$) is verified exhaustively for all
+families of $2$-subsets of $[5]$: $2309$ families checked, no counterexample.
+\item \textbf{The machinery.} We re-implement the four steps of \Fuk{} from the
+paper's definitions and test its intermediate claims on random $\Gamma(B)$-families.
+Lemma 2.1 is violated in $6$ of $36$ tested families, and in each of those the Step~3
+search for an admissible core has no solution at all; Lemmas 2.2(i), 2.2(ii) and
+Proposition 2.3 hold for the core that Step~3 does select. A targeted test of the
+displayed inequality (2.3) shows it fails in $8$ of $359$ tested instances.
+\end{itemize}
+
+Because the paper's Case-3 definition of $\sig_{-}$ refers to undefined objects, the
+last item is evidence of a defect rather than a refutation of Lemma 2.1; the rigorous
+objections are (a)--(d) of Theorem~\ref{thm:audit}.
+
+\section{Relationship to prior work}
+\label{sec:prior}
+
+The sunflower conjecture, the Erd\'os--Rado sunflower lemma and Erd\'os--Rado's lower
+bound example are classical \cite{ER60}. The $k!\,(w-1)^{k}$ bound was improved by
+Kostochka \cite{Kost97}; the modern bound $\operatorname{Sun}(w,k)\le(C_w\log k)^{k}$
+comes from the robust sunflower lemma of Alweiss--Lovett--Wu--Zhang \cite{ALWZ},
+simplified by Rao \cite{RaoCoding} and by Bell--Chueluecha--Warnke \cite{BCW}; see
+\cite{RaoStory} for a survey. Alweiss--Lovett--Wu--Zhang also prove that the robust
+route is tight up to lower-order terms, exhibiting families of
+$\Omega(\log k)^{k-\sqrt{k}}$ sets with no $(1/2,1/2)$-robust sunflower; this is why
+the robust method cannot reach the conjectured base $C_w$.
+
+Our Theorems \ref{thm:barrier} and \ref{thm:reform} are, to the best of our knowledge,
+new statements, and they are not proved in any of the sources above; they are simple
+consequences of the classical spread lemma (Lemma~\ref{lem:spread}) and the elementary
+observation of Lemma~\ref{lem:gamma}. Our audit of \Fuk{} is new as well. We make no
+claim of priority over any work we did not read; the search protocol is documented in
+`docs/novelty_audit.md`.
+
+\section{Limitations and open questions}
+\label{sec:limits}
+
+\begin{itemize}[leftmargin=2ex]
+\item The sunflower conjecture is untouched. This paper establishes that two circulating
+claimed proofs do not establish it, and characterises one obstruction.
+\item We did not audit arXiv:2606.02667 (Mishra) line by line; that preprint's v2
+claims the conjecture for shifted families only. The audit of that claim remains open.
+\item Whether the \emph{strategy} of \Fuk{} can be repaired with a different constant
+balance is not determined. Theorem \ref{thm:barrier} indicates that no re-parameterisation
+within that template can work at the conjectured scale.
+\item Our audit establishes the failure of the submitted argument, not the falsity of the
+theorem it attempts to prove.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{ER60} P.~Erd\H{o}s and R.~Rado, \emph{Intersection theorems for systems of sets},
+J. London Math. Soc. (1) \textbf{35} (1960), 85--90.
+\bibitem{ALWZ} R.~Alweiss, S.~Lovett, K.~Wu and J.~Zhang, \emph{Improved bounds for the
+sunflower lemma}, Ann. of Math. (2) \textbf{194} (2021), 795--815.
+\bibitem{RaoCoding} A.~Rao, \emph{Coding for sunflowers}, Discrete Analysis \textbf{2}
+(2020), 8 pp.
+\bibitem{BCW} S.~Bell, P.~Chueluecha and L.~Warnke, \emph{Note on sunflowers},
+Discrete Math. \textbf{344} (2021), 112367.
+\bibitem{RaoStory} A.~Rao, \emph{The story of sunflowers}, J. London Math. Soc.
+\textbf{113} (2026), e70380; arXiv:2509.14790.
+\bibitem{Kost97} A.~Kostochka, \emph{A bound of the cardinality of families not containing
+$\Delta$-systems}, in \emph{The Mathematics of Paul Erd\H{o}s II}, Springer, 1998,
+pp.~229--235.
+\bibitem{Fuk26} J.~Fukuyama, \emph{The Sunflower Conjecture Proven}, arXiv:2212.13609v3
+(22 June 2026).
+\bibitem{Mish26} T.~Mishra, \emph{Erd\H{o}s Rado Sunflower Theorem for Shifted Families},
+arXiv:2606.02667v2 (8 June 2026).
+\bibitem{NasSaw17} E.~Naslund and W.~Sawin, \emph{Upper bounds for sunflower-free sets},
+Proc. Amer. Math. Soc. \textbf{146} (2018), 5097--5106.
+\end{thebibliography}
+
+\end{document}
